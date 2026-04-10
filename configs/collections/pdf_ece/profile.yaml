@@ -1,0 +1,26 @@
+collection_id: pdf_ece
+collection_kind: regulatory-pdf
+input_root: raw/collections/pdf_ece
+parser_mode: pdf_text_first
+language: en
+source_unit: file
+claim_split_rules:
+  top_level:
+    - '^\\d+(?:\\.\\d+)*\\b'
+    - '^[A-Z][A-Za-z ]+$'
+  nested:
+    - '^\\([a-z]\\)'
+    - '^\\(\\d+\\)'
+title_rules:
+  source: filename_then_first_page
+evidence_rules:
+  store_page_text: true
+  store_appendix_candidates: true
+materialization_policy:
+  claims: all
+review_defaults:
+  source_summary: true
+  claim: true
+jurisdiction: ECE
+source_classes:
+  - pdf_ece

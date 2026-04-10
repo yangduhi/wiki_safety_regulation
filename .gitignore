@@ -1,0 +1,12 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+artifacts/**
+!artifacts/.gitkeep
+!artifacts/reports/
+!artifacts/manifests/
+!artifacts/scan/
+!artifacts/parsed/
+!artifacts/normalized/
+src/*.egg-info/

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wiki-universal"
+version = "0.1.0"
+description = "Generic file-first persistent wiki bootstrap for Codex."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "PyYAML>=6.0,<7.0",
+  "PyMuPDF>=1.24,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9.0",
+  "ruff>=0.11,<0.12",
+]
+
+[project.scripts]
+wiki-universal = "wiki_universal.cli.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

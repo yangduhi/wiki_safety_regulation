@@ -1,0 +1,23 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bootstrap
+        shell: pwsh
+        run: .\scripts\bootstrap.ps1
+      - name: Test
+        shell: pwsh
+        run: .\.venv\Scripts\python.exe -m pytest -q
+      - name: Verify
+        shell: pwsh
+        run: .\scripts\wiki.ps1 verify

@@ -1,0 +1,9 @@
+allowed_statuses:
+  - draft
+  - reviewed
+  - superseded
+  - archived
+allowed_confidence:
+  - low
+  - medium
+  - high

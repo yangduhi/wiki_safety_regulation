@@ -1,0 +1,68 @@
+[project]
+name = "universal-wiki-regulatory"
+summary = "File-first persistent wiki for automotive safety regulations with a reusable universal wiki engine core."
+primary_platform = "windows"
+
+[runtime]
+preferred_python = ".\\.venv\\Scripts\\python.exe"
+bootstrap_command = ".\\scripts\\bootstrap.ps1"
+test_command = ".\\.venv\\Scripts\\python.exe -m pytest -q"
+notes = [
+  "Prefer repository-local interpreters and scripts before ad-hoc shell commands.",
+  "Avoid plain `python -m pytest -q`; system Python may not include PyMuPDF/fitz.",
+]
+
+[workflow]
+read_order = [
+  "AGENTS.md",
+  "index.md",
+  "docs/operations/notes/architecture.md",
+  "docs/operations/notes/operating-rules.md",
+  "relevant wiki pages",
+  "minimum necessary raw files",
+]
+minimum_raw_access = true
+prefer_existing_pages = true
+prefer_merge_over_duplication = true
+
+[boundaries]
+raw = "Immutable source layer. Read only; never edit, rename, move, or delete."
+wiki = "Mutable knowledge layer. Durable domain knowledge lives here."
+operations = "Mutable management layer. Process, onboarding, audits, and notes live here."
+
+[commands]
+lint = ".\\scripts\\wiki.ps1 lint"
+verify = ".\\scripts\\wiki.ps1 verify"
+pytest = ".\\.venv\\Scripts\\python.exe -m pytest -q"
+inspect_collection = ".\\.venv\\Scripts\\python.exe -m wiki_universal.cli inspect-collection --collection <collection>"
+propose_profile = ".\\.venv\\Scripts\\python.exe -m wiki_universal.cli propose-profile --collection <collection>"
+apply_profile = ".\\.venv\\Scripts\\python.exe -m wiki_universal.cli apply-profile --collection <collection>"
+run_collection = ".\\.venv\\Scripts\\python.exe -m wiki_universal.cli run --collection <collection>"
+query_writeback = ".\\.venv\\Scripts\\python.exe -m wiki_universal.cli query-writeback \"<question>\" --collection <collection> --writeback"
+
+[collections.xml_fmvss]
+kind = "regulatory-xml-section"
+parser_mode = "xml_fmvss_section"
+jurisdiction = "FMVSS"
+notes = [
+  "Prefer XML HEAD and S-style clause markers.",
+  "Treat document sections as the primary structure before broader concept synthesis.",
+]
+
+[collections.xml_kmvss]
+kind = "regulatory-xml-record"
+parser_mode = "xml_kmvss_record"
+jurisdiction = "KMVSS"
+notes = [
+  "Expect shell rendering artifacts for Korean text; trust explicit UTF-8 reads over console output.",
+  "Keep raw XML immutable even when malformed or oddly encoded; report issues in artifacts or operations notes.",
+]
+
+[collections.pdf_ece]
+kind = "regulatory-pdf"
+parser_mode = "pdf_text_first"
+jurisdiction = "ECE"
+notes = [
+  "Expect lower-confidence extraction from PDFs and keep review_required elevated.",
+  "Flag appendix and annex candidates early during parsing or lint review.",
+]

@@ -1,0 +1,45 @@
+types:
+  source-summary:
+    dir: sources
+    index_section: Sources
+    required_headings:
+      - "## Snapshot"
+      - "## Source Details"
+      - "## Key Points"
+      - "## Evidence"
+      - "## Related Pages"
+  concept:
+    dir: concepts
+    index_section: Concepts
+    required_headings:
+      - "## Definition"
+      - "## Why It Matters"
+      - "## Evidence"
+      - "## Related Pages"
+  entity:
+    dir: entities
+    index_section: Entities
+    required_headings:
+      - "## Snapshot"
+      - "## Attributes"
+      - "## Evidence"
+      - "## Related Pages"
+  claim:
+    dir: claims
+    index_section: Claims
+    compact: true
+    required_headings:
+      - "## Statement"
+      - "## Clause Metadata"
+      - "## Basis"
+      - "## Evidence"
+      - "## Related Claims"
+      - "## Related Pages"
+  analysis:
+    dir: analyses
+    index_section: Analyses
+    required_headings:
+      - "## Question"
+      - "## Answer"
+      - "## Evidence"
+      - "## Counterarguments or Alternatives"

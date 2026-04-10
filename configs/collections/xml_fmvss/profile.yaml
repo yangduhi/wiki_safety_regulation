@@ -1,0 +1,24 @@
+collection_id: xml_fmvss
+collection_kind: regulatory-xml-section
+input_root: raw/collections/xml_fmvss
+parser_mode: xml_fmvss_section
+language: en
+source_unit: file
+claim_split_rules:
+  top_level:
+    - '^S\\d+(?:\\.\\d+)*\\b'
+  nested:
+    - '^\\([a-z]\\)'
+    - '^\\(\\d+\\)'
+title_rules:
+  source: xml_head
+evidence_rules:
+  store_xml_segments: true
+materialization_policy:
+  claims: all
+review_defaults:
+  source_summary: false
+  claim: false
+jurisdiction: FMVSS
+source_classes:
+  - xml_fmvss

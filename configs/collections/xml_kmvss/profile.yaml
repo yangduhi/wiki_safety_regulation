@@ -1,0 +1,25 @@
+collection_id: xml_kmvss
+collection_kind: regulatory-xml-record
+input_root: raw/collections/xml_kmvss
+parser_mode: xml_kmvss_record
+language: ko
+source_unit: file
+claim_split_rules:
+  top_level:
+    - '^\\d+\\.'
+    - '^[가-힣]\\.'
+  nested:
+    - '^\\d+\\)'
+    - '^\\([a-z]\\)'
+title_rules:
+  source: xml_subject
+evidence_rules:
+  store_record_text: true
+materialization_policy:
+  claims: all
+review_defaults:
+  source_summary: false
+  claim: false
+jurisdiction: KMVSS
+source_classes:
+  - xml_kmvss
